@@ -1,3 +1,23 @@
+## What's new in 0.4.2
+
+**Command palette**
+
+- A few letters in order find a command or a host, so "kbsh" finds Keyboard shortcuts, and the best matches come
+  first.
+- The commands you ran last are listed first under Recent, and they are still there after a restart.
+- The highlighted row stays in view as the arrow keys move it.
+
+**Toggle buttons**
+
+- Buttons that switch something on, such as View only, Show hidden files, Match case or a panel button, are tinted
+  while they are on.
+- A favorite's star on the start screen fills in.
+
+**Fixes**
+
+- Clicking All again in the plugin gallery no longer leaves no category marked.
+- Plugins made for 0.4.0 and 0.4.1 keep working.
+
 ## What's new in 0.4.1
 
 - The command palette (Ctrl+K) works better with a screen reader: its search box and list are named, and Tab stays
