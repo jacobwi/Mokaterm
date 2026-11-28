@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Moka.Red.Core.Enums;
 using Moka.Red.Core.Icons;
+using Moka.Red.Core.Theming;
 using Moka.Red.Primitives.Tooltip;
 
 namespace Mokaterm.UI.Common.Components;
@@ -59,13 +60,34 @@ public sealed partial class IconButton : ComponentBase
 	[Parameter]
 	public MokaSize Size { get; set; } = MokaSize.Sm;
 
-	/// <summary>Colors the icon with the accent, for a panel that is open or a toggle that is on.</summary>
+	/// <summary>Colors the icon with <see cref="PressedColor"/>, for a panel that is open.</summary>
 	[Parameter]
 	public bool Active { get; set; }
 
-	/// <summary>Makes the button a toggle for screen readers, pressed or not. Null leaves it a plain button.</summary>
+	/// <summary>
+	/// Makes the button a toggle: screen readers hear whether it is pressed, and while it is on Moka draws its pressed
+	/// look in <see cref="PressedColor"/>. Null leaves it a plain button.
+	/// </summary>
 	[Parameter]
 	public bool? Pressed { get; set; }
+
+	/// <summary>
+	/// The tone of a toggle that is on and of an <see cref="Active"/> button: the accent, or red for one that turns on
+	/// something risky such as root.
+	/// </summary>
+	[Parameter]
+	public MokaColor PressedColor { get; set; } = MokaColor.Primary;
+
+	/// <summary>Moka's quiet icon button: no border or fill, and a faint icon that brightens on hover. <see cref="Variant"/> is ignored.</summary>
+	[Parameter]
+	public bool Quiet { get; set; }
+
+	/// <summary>
+	/// How a <see cref="Quiet"/> toggle looks while it is on. Null follows the theme;
+	/// <see cref="MokaPressedButtonLook.AccentIcon"/> suits an icon that changes with it, such as a star that fills.
+	/// </summary>
+	[Parameter]
+	public MokaPressedButtonLook? PressedLook { get; set; }
 
 	/// <summary>
 	/// A small glowing dot on the icon's corner, in this CSS colour, for something going on behind the button such as a
@@ -86,10 +108,5 @@ public sealed partial class IconButton : ComponentBase
 	[Parameter(CaptureUnmatchedValues = true)]
 	public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
-	private string? PressedText => Pressed switch
-	{
-		true => "true",
-		false => "false",
-		null => null,
-	};
+	private MokaColor ButtonColor => Active || Pressed == true ? PressedColor : Color;
 }

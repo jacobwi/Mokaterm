@@ -2,15 +2,17 @@
 
 <Hint Text="@Label" Shortcut="@Shortcut" Position="Position" Class="@Class">
 	<MokaButton Variant="Variant"
-				Color="@(Active ? MokaColor.Primary : Color)"
+				Quiet="Quiet"
+				Color="@ButtonColor"
 				Size="Size"
 				StartIcon="Icon"
 				Disabled="Disabled"
 				Loading="Loading"
+				Pressed="Pressed"
+				PressedLook="PressedLook"
 				Class="@ButtonClass"
 				OnClick="OnClick"
 				aria-label="@(AriaLabel ?? Label)"
-				aria-pressed="@PressedText"
 				@attributes="AdditionalAttributes" />
 	@if (Dot is { Length: > 0 } dot)
 	{

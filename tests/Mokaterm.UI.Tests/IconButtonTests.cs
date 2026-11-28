@@ -108,6 +108,8 @@ public sealed partial class IconButtonTests
 		{
 			Assert.Contains($"aria-pressed=\"{expected}\"", button, StringComparison.Ordinal);
 		}
+
+		Assert.Equal(pressed == true, button.Contains("moka-btn--pressed", StringComparison.Ordinal));
 	}
 
 	[Fact]
@@ -124,6 +126,21 @@ public sealed partial class IconButtonTests
 		string button = Button(html);
 		Assert.Contains("moka-btn--primary", button, StringComparison.Ordinal);
 		Assert.Contains("aria-haspopup=\"menu\"", button, StringComparison.Ordinal);
+	}
+
+	[Theory]
+	[InlineData(true, "moka-btn--error")]
+	[InlineData(false, "moka-btn--surface")]
+	public async Task APressedToggle_TakesItsPressedColor_AndAnOffOneItsOwn(bool pressed, string expected)
+	{
+		string html = await RenderButtonAsync(new()
+		{
+			[nameof(IconButton.Label)] = "Run as root",
+			[nameof(IconButton.Pressed)] = pressed,
+			[nameof(IconButton.PressedColor)] = MokaColor.Error,
+		});
+
+		Assert.Contains(expected, Button(html), StringComparison.Ordinal);
 	}
 
 	[Fact]

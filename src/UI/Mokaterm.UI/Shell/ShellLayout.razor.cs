@@ -24,6 +24,9 @@ public sealed partial class ShellLayout : ComponentBase, IAsyncDisposable
 	private ShellCommandRegistry Commands { get; set; } = default!;
 
 	[Inject]
+	private PaletteRecent PaletteRecent { get; set; } = default!;
+
+	[Inject]
 	private ShellInputBridge InputBridge { get; set; } = default!;
 
 	[Inject]
@@ -47,6 +50,7 @@ public sealed partial class ShellLayout : ComponentBase, IAsyncDisposable
 		Settings.Changed -= OnSettingsChanged;
 		Transfers.Changed -= OnTransfersChanged;
 		Commands.Unregister();
+		PaletteRecent.Stop();
 		_browserNotifications?.Dispose();
 		await InputBridge.DetachAsync();
 	}
@@ -59,6 +63,7 @@ public sealed partial class ShellLayout : ComponentBase, IAsyncDisposable
 		Settings.Changed += OnSettingsChanged;
 		Transfers.Changed += OnTransfersChanged;
 		Commands.Register();
+		PaletteRecent.Start();
 
 		// Only the web hosts register the browser's notifications, and they reach the page through the shell's renderer.
 		_browserNotifications = Services.GetService<BrowserNotifications>()?.Attach(InvokeAsync);

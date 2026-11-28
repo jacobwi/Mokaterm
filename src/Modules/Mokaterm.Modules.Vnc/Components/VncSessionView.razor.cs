@@ -317,10 +317,6 @@ public sealed partial class VncSessionView : SessionViewBase, IAsyncDisposable
 		_ => ScalingFit,
 	};
 
-	private static MokaVariant ToggleVariant(bool on) => on ? MokaVariant.Soft : MokaVariant.Text;
-
-	private static MokaColor ToggleColor(bool on) => on ? MokaColor.Primary : MokaColor.Surface;
-
 	private async Task SwitchSessionAsync()
 	{
 		await ReleaseAsync();

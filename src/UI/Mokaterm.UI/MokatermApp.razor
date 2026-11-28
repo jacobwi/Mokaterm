@@ -51,7 +51,10 @@
 		<MokaContextMenuHost />
 	</ViewBoundary>
 	<ViewBoundary Name="A palette command" NotifyOnly>
-		<MokaCommandPalette Placeholder="Type a command or a host" SearchLabel="Search commands and hosts" />
+		<MokaCommandPalette Placeholder="Type a command or a host"
+							SearchLabel="Search commands and hosts"
+							Matching="MokaCommandMatching.Fuzzy"
+							ShowRecent />
 	</ViewBoundary>
 	<InteractionHost />
 </MokaThemeProvider>

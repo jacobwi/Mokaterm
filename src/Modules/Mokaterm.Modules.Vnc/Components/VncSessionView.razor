@@ -15,9 +15,7 @@
 			</Hint>
 		</MokaSegmentedControl>
 
-		<IconButton Variant="@ToggleVariant(_viewOnly)"
-					Color="@ToggleColor(_viewOnly)"
-					Icon="@(_viewOnly ? MokaIcons.Toggle.EyeOff : MokaIcons.Toggle.Eye)"
+		<IconButton Icon="@(_viewOnly ? MokaIcons.Toggle.EyeOff : MokaIcons.Toggle.Eye)"
 					Disabled="@(!IsRunning)"
 					OnClick="ToggleViewOnlyAsync"
 					Label="@(_viewOnly ? "View only: keys and mouse stay here" : "Keys and mouse go to the session")"
@@ -61,9 +59,7 @@
 					OnClick="SaveScreenshotAsync"
 					Label="Save a picture of the screen" />
 
-		<IconButton Variant="@ToggleVariant(_fullscreen)"
-					Color="@ToggleColor(_fullscreen)"
-					Class="mt-vnc-wide"
+		<IconButton Class="mt-vnc-wide"
 					Icon="MokatermIcons.Maximize"
 					Disabled="@(!IsRunning)"
 					OnClick="ToggleFullscreenAsync"

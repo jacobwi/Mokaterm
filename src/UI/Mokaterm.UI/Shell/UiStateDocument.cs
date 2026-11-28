@@ -24,6 +24,9 @@ internal sealed record UiStateDocument
 
 	public string? QuickConnectProtocolId { get; init; }
 
+	/// <summary>The ids of the commands last run from the palette, the most recent first (<see cref="PaletteRecent"/>).</summary>
+	public IReadOnlyList<string> PaletteRecent { get; init; } = [];
+
 	/// <summary>The logins that had a tab, in tab order, for the next start to offer.</summary>
 	public IReadOnlyList<Guid> RestoreConnectionIds { get; init; } = [];
 

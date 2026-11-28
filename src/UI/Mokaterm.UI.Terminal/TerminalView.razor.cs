@@ -959,11 +959,7 @@ public partial class TerminalView : ComponentBase, IAsyncDisposable
 		}
 	}
 
-	private static MokaVariant OptionVariant(bool on) => on ? MokaVariant.Soft : MokaVariant.Text;
-
 	private static MokaColor OptionColor(bool on) => on ? MokaColor.Primary : MokaColor.Surface;
-
-	private static string AriaPressed(bool on) => on ? "true" : "false";
 
 	private async Task RequestReconnectAsync()
 	{

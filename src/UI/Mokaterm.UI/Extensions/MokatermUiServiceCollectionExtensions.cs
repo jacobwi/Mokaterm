@@ -73,6 +73,7 @@ public static class MokatermUiServiceCollectionExtensions
 		services.AddScoped<TabDrag>();
 		services.AddScoped<ShellInputBridge>();
 		services.AddScoped<ShellCommandRegistry>();
+		services.AddScoped<PaletteRecent>();
 		services.AddScoped<SessionWorkspace>();
 		services.AddScoped<SessionRestore>();
 		services.AddScoped<InputBroadcast>();

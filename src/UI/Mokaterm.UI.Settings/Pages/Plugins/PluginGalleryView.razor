@@ -51,16 +51,16 @@
 					<MokaChip Text="All"
 							  Size="MokaSize.Sm"
 							  Selected="@(_category is null)"
-							  OnClick="() => ShowCategory(null)"
-							  aria-pressed="@(_category is null ? "true" : "false")" />
+							  Controlled
+							  OnClick="() => ShowCategory(null)" />
 					@foreach (string category in PluginDisplay.Categories(index.Plugins))
 					{
 						<MokaChip @key="category"
 								  Text="@PluginDisplay.Category(category)"
 								  Size="MokaSize.Sm"
 								  Selected="@(_category == category)"
-								  OnClick="() => ShowCategory(category)"
-								  aria-pressed="@(_category == category ? "true" : "false")" />
+								  Controlled
+								  OnClick="() => ShowCategory(category)" />
 					}
 				</div>
 			</div>

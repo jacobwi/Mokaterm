@@ -251,10 +251,6 @@ public sealed partial class RdpSessionView : SessionViewBase, IAsyncDisposable
 		_ => ScalingFit,
 	};
 
-	private static MokaVariant ToggleVariant(bool on) => on ? MokaVariant.Soft : MokaVariant.Text;
-
-	private static MokaColor ToggleColor(bool on) => on ? MokaColor.Primary : MokaColor.Surface;
-
 	private async Task SwitchSessionAsync()
 	{
 		// The shell lets go of a session that ended, and the reason the server gave would go with it.

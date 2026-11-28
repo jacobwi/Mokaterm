@@ -177,8 +177,9 @@
 				<div class="mt-dkva-found">
 					@foreach (RemoteFileEntry entry in found)
 					{
-						<MokaButton @key="entry.Path" Variant="@(entry.Path == _archive.Trim() ? MokaVariant.Outlined : MokaVariant.Text)" Color="MokaColor.Surface" Size="MokaSize.Xs"
-									StartIcon="DockerIcons.Backup" OnClick="@(() => PickArchive(entry))" aria-pressed="@(entry.Path == _archive.Trim() ? "true" : "false")">
+						bool chosen = entry.Path == _archive.Trim();
+						<MokaButton @key="entry.Path" Variant="MokaVariant.Text" Color="@(chosen ? MokaColor.Primary : MokaColor.Surface)" Size="MokaSize.Xs"
+									StartIcon="DockerIcons.Backup" OnClick="@(() => PickArchive(entry))" Pressed="chosen">
 							@($"{entry.Name} · {DisplayFormat.Bytes(entry.Size)}")
 						</MokaButton>
 					}

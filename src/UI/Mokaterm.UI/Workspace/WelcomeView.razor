@@ -228,11 +228,12 @@
 						</Hint>
 					}
 					@* A favorite is more than a menu item: the star is the affordance, on the row, for mouse and keyboard. *@
-					<IconButton Icon="MokaIcons.Toggle.Star"
+					<IconButton Icon="@(login.IsFavorite ? MokaIcons.Toggle.Star : MokaIcons.Toggle.StarOutline)"
 								Label="@(login.IsFavorite ? "Remove from favorites" : "Add to favorites")"
 								AriaLabel="@(login.IsFavorite ? $"Remove {login.GetTitle(host)} from favorites" : $"Add {login.GetTitle(host)} to favorites")"
-								Active="login.IsFavorite"
+								Quiet
 								Pressed="login.IsFavorite"
+								PressedLook="MokaPressedButtonLook.AccentIcon"
 								Size="MokaSize.Xs"
 								Position="MokaTooltipPosition.BottomEnd"
 								OnClick="() => Connections.ToggleFavoriteAsync(login)" />

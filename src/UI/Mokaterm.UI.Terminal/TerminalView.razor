@@ -116,31 +116,31 @@
 							   aria-label="Find in terminal"
 							   data-terminal-find="" />
 				<Hint Text="Match case" Shortcut="Alt+C">
-					<MokaButton Variant="@OptionVariant(_findCaseSensitive)"
+					<MokaButton Variant="MokaVariant.Text"
 								Color="@OptionColor(_findCaseSensitive)"
+								Pressed="_findCaseSensitive"
 								Size="MokaSize.Sm"
 								Class="mt-find-option"
 								OnClick="ToggleCaseSensitiveAsync"
-								aria-label="Match case"
-								aria-pressed="@AriaPressed(_findCaseSensitive)">Aa</MokaButton>
+								aria-label="Match case">Aa</MokaButton>
 				</Hint>
 				<Hint Text="Match whole word" Shortcut="Alt+W">
-					<MokaButton Variant="@OptionVariant(_findWholeWord)"
+					<MokaButton Variant="MokaVariant.Text"
 								Color="@OptionColor(_findWholeWord)"
+								Pressed="_findWholeWord"
 								Size="MokaSize.Sm"
 								Class="mt-find-option"
 								OnClick="ToggleWholeWordAsync"
-								aria-label="Match whole word"
-								aria-pressed="@AriaPressed(_findWholeWord)">ab</MokaButton>
+								aria-label="Match whole word">ab</MokaButton>
 				</Hint>
 				<Hint Text="Use regular expression" Shortcut="Alt+R">
-					<MokaButton Variant="@OptionVariant(_findRegex)"
+					<MokaButton Variant="MokaVariant.Text"
 								Color="@OptionColor(_findRegex)"
+								Pressed="_findRegex"
 								Size="MokaSize.Sm"
 								Class="mt-find-option"
 								OnClick="ToggleRegexAsync"
-								aria-label="Use regular expression"
-								aria-pressed="@AriaPressed(_findRegex)">.*</MokaButton>
+								aria-label="Use regular expression">.*</MokaButton>
 				</Hint>
 				<MokaText Element="span" Size="MokaSize.Xs" Mono Style="@("min-width:4.5rem;" + TextStyles.Muted)">@_findStatus</MokaText>
 				<IconButton Icon="MokaIcons.Navigation.ChevronUp" Color="MokaColor.Primary" OnClick="FindPreviousAsync" Label="Previous match" Shortcut="Shift+Enter" />
