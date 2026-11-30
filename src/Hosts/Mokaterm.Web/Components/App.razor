@@ -1,3 +1,4 @@
+@using Moka.Red.Core.Theming
 @inject Mokaterm.Abstractions.Settings.ISettingsService Settings
 <!DOCTYPE html>
 <html lang="en" data-mt-mode="@_mode">
@@ -8,8 +9,8 @@
 	<base href="/" />
 	<title>Mokaterm</title>
 	<link rel="icon" type="image/svg+xml" href="@Assets["favicon.svg"]" />
-	<link rel="stylesheet" href="@Assets["_content/Moka.Red.Core/moka-boot.css"]" />
-	<link rel="stylesheet" href="@Assets["_content/Moka.Red.Core/moka.css"]" />
+	<link rel="stylesheet" href="@Assets[MokaStylesheets.Boot]" />
+	<link rel="stylesheet" href="@Assets[MokaStylesheets.Base]" />
 	<link rel="stylesheet" href="@Assets["_content/Mokaterm.UI/css/mokaterm.css"]" />
 	<link rel="stylesheet" href="@Assets["css/web.css"]" />
 	<link rel="stylesheet" href="@Assets["Mokaterm.Web.styles.css"]" />
