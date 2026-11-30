@@ -1,3 +1,27 @@
+## What's new in 0.4.3
+
+**Menus and lists say why**
+
+- A menu item you can't use now says why under its name, such as "A container still uses it" under a volume's Remove
+  or "View only: keys and mouse stay here" under Send keys.
+- In Docker's Volumes and Networks lists, a row that can't be removed can't be picked for Remove either, and its box
+  says why. The pick boxes in Docker lists now match the rest of the app.
+
+**Typing**
+
+- A tag typed in the Tags box of a host or a saved command is kept when you save without pressing Enter, and Enter in
+  that box adds the tag and leaves the dialog open.
+- The settings search matches the start of words, so "ups" no longer finds Popups.
+
+**Easier to click**
+
+- Small close, clear and remove buttons, and the arrow that opens a folder in the connections list, take clicks across
+  at least 24 by 24 pixels, and look the same as before.
+
+**Smaller**
+
+- The app leaves out font files and second copies of stylesheets it never used, about 600 KB.
+
 ## What's new in 0.4.2
 
 **Command palette**
