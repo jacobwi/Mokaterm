@@ -46,7 +46,7 @@ public sealed partial class Sparkline : ComponentBase
 
 	private string CssClass => Class is { Length: > 0 } extra ? $"mt-sparkline {extra}" : "mt-sparkline";
 
-	private string HeightStyle => string.Create(CultureInfo.InvariantCulture, $"height:{Math.Max(1, Height)}px");
+	private string HeightLength => string.Create(CultureInfo.InvariantCulture, $"{Math.Max(1, Height)}px");
 
 	internal static double[] Window(IReadOnlyList<double> values, int? slots)
 	{

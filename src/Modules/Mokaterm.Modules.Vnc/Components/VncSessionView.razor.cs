@@ -27,6 +27,8 @@ namespace Mokaterm.Modules.Vnc.Components;
 /// </summary>
 public sealed partial class VncSessionView : SessionViewBase, IAsyncDisposable
 {
+	private const string ViewOnlyText = "View only: keys and mouse stay here";
+
 	// A full screen PNG of a large desktop; well above what a 4K screen produces.
 	private const long MaxScreenshotBytes = 64 * 1024 * 1024;
 
@@ -546,12 +548,13 @@ public sealed partial class VncSessionView : SessionViewBase, IAsyncDisposable
 
 		ContextMenu.Show(args,
 		[
-			new MokaContextMenuItem { Text = "Send keys", Icon = MokatermIcons.Keyboard, Disabled = _viewOnly, Children = KeyItems() },
+			new MokaContextMenuItem { Text = "Send keys", Icon = MokatermIcons.Keyboard, Disabled = _viewOnly, Hint = _viewOnly ? ViewOnlyText : null, Children = KeyItems() },
 			new MokaContextMenuItem
 			{
 				Text = "Send the clipboard",
 				Icon = MokaIcons.Content.Paste,
 				Disabled = _viewOnly,
+				Hint = _viewOnly ? ViewOnlyText : null,
 				OnClick = SendClipboardAsync,
 			},
 			new MokaContextMenuItem
@@ -559,6 +562,7 @@ public sealed partial class VncSessionView : SessionViewBase, IAsyncDisposable
 				Text = "Copy what the session copied",
 				Icon = MokaIcons.Content.Copy,
 				Disabled = _clipboardLength == 0,
+				Hint = _clipboardLength == 0 ? "The session has copied nothing yet" : null,
 				CssClass = CopyClick.Class,
 				OnClick = ReceiveClipboardAsync,
 			},

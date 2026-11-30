@@ -60,6 +60,8 @@
 				   OnRowMenu="@(args => ShowRowMenu(args.MouseEvent, MenuFor(args.Item)))"
 				   RowClass="@(network => network.InUse || network.IsBuiltIn ? null : "mt-dk-row--down")"
 				   BulkActions="BulkBar"
+				   RowSelectable="@(network => network.IsRemovable)"
+				   UnselectableReason="RemoveTitle"
 				   ItemName="@(network => network.Name)"
 				   ItemsName="networks"
 				   ShowColumnToggle

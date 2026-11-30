@@ -8,8 +8,7 @@
 			  Icon="MokatermIcons.Plugin"
 			  DialogSize="MokaDialogSize.Medium"
 			  CloseOnBackdropClick="false"
-			  CloseOnEscape="!IsBusy"
-			  ShowCloseButton="!IsBusy">
+			  Busy="IsBusy">
 	<ChildContent>
 		@if (_package is { } package)
 		{

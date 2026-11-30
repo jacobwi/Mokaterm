@@ -13,6 +13,8 @@ namespace Mokaterm.UI.FileBrowser;
 // Pointer, keyboard and context menu input.
 public partial class RemoteFileBrowser
 {
+	private const string LinksHaveNoModeOrOwner = "A link takes these from the file it points to";
+
 	internal Task HandleKeyCommandAsync(string command, string? cursor) => RunSafeAsync(async () =>
 	{
 		if (_disposed || !IsActive || !CanBrowse || _editingPath)
@@ -213,6 +215,7 @@ public partial class RemoteFileBrowser
 			Icon = MokaIcons.Action.Edit,
 			Shortcut = "F2",
 			Disabled = !single,
+			Hint = single ? null : "One entry at a time",
 			DividerBefore = true,
 			OnClickSync = () => BeginRename(entry),
 		});
@@ -258,6 +261,7 @@ public partial class RemoteFileBrowser
 				Text = "Permissions...",
 				Icon = MokatermIcons.Lock,
 				Disabled = onlyLinks,
+				Hint = onlyLinks ? LinksHaveNoModeOrOwner : null,
 				DividerBefore = true,
 				OnClick = () => ShowPropertiesAsync(selected, PropertiesSection.Permissions),
 			});
@@ -270,6 +274,7 @@ public partial class RemoteFileBrowser
 				Text = "Change owner...",
 				Icon = MokatermIcons.User,
 				Disabled = onlyLinks,
+				Hint = onlyLinks ? LinksHaveNoModeOrOwner : null,
 				DividerBefore = !permissions,
 				OnClick = () => ShowPropertiesAsync(selected, PropertiesSection.Ownership),
 			});

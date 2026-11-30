@@ -1,4 +1,5 @@
 using System.Text;
+using Moka.Red.Core.Utilities;
 using Mokaterm.UI.Common.Contributions;
 
 namespace Mokaterm.UI.Shell;
@@ -6,8 +7,8 @@ namespace Mokaterm.UI.Shell;
 /// <summary>
 /// Finds settings by what their pages say: a page by its title, description and keywords, and a row by its label,
 /// description and section. Every word typed has to be found, and a row may take a word from its page's title, so
-/// "terminal font" finds Font family on the Terminal page. Words match anywhere and punctuation counts as a space, so
-/// "right click" finds Right-click.
+/// "terminal font" finds Font family on the Terminal page. Each word has to start a word there, as in Moka's settings
+/// layout, so "ups" does not find Popups, and punctuation counts as a space, so "right click" finds Right-click.
 /// </summary>
 internal static class SettingsSearch
 {
@@ -66,7 +67,7 @@ internal static class SettingsSearch
 		return results;
 	}
 
-	private static bool Has(string text, string word) => text.Contains(word, StringComparison.Ordinal);
+	private static bool Has(string text, string word) => MokaTextFold.FoldedStartsAWord(text, word);
 
 	/// <summary>
 	/// The label in pieces, each marked with whether a query word landed in it, so a result row can show where the words
@@ -116,6 +117,11 @@ internal static class SettingsSearch
 		{
 			for (int at = 0; (at = foldedText.IndexOf(word, at, StringComparison.Ordinal)) >= 0; at += word.Length)
 			{
+				if (at > 0 && char.IsLetterOrDigit(foldedText[at - 1]))
+				{
+					continue;
+				}
+
 				for (int inside = at; inside < at + word.Length && inside < written; inside++)
 				{
 					isMatch[map[inside]] = true;

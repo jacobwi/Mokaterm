@@ -1,8 +1,11 @@
 @namespace Mokaterm.UI.Common.Components
 @using Moka.Red.Primitives.Sparkline
 
-<div class="@CssClass" style="@HeightStyle" aria-hidden="@(Label is { Length: > 0 } ? null : "true")">
+<div class="@CssClass" aria-hidden="@(Label is { Length: > 0 } ? null : "true")">
 	<MokaSparkline Values="_window"
+				   FullWidth
+				   Height="@HeightLength"
+				   StrokeWidth="1.5"
 				   Min="0"
 				   Max="_top"
 				   ShowArea="true"

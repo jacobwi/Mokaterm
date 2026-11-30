@@ -12,19 +12,11 @@ public abstract class DraftDialogBase : ComponentBase
 {
 	private bool _wasOpen;
 
-	protected DraftDialogBase() => FormId = $"mt-{GetType().Name}-{Guid.NewGuid():N}";
-
 	[Parameter]
 	public bool Open { get; set; }
 
 	[Parameter]
 	public EventCallback<bool> OpenChanged { get; set; }
-
-	/// <summary>
-	/// The id of this dialog's form. A footer button submits it through <c>form="@FormId"</c>, which needs an id, and
-	/// the same dialog can be rendered more than once in a page.
-	/// </summary>
-	protected string FormId { get; }
 
 	/// <summary>True while the dialog is working, which is when it refuses to close itself.</summary>
 	protected virtual bool IsBusy => false;

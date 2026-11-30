@@ -101,7 +101,10 @@ public sealed partial class DockerVolumesPage : DockerManagerPageBase
 	}
 
 	// docker cp names the volume inside --mount, which only a name this app passes to docker can sit in.
-	private static bool CanArchive(DockerVolume volume) => DockerNames.ExistingNameProblem(volume.Name, "volume") is null;
+	private static bool CanArchive(DockerVolume volume) => NameRefusal(volume) is null;
+
+	/// <summary>Why this app cannot name the volume to docker, or null when it can.</summary>
+	private static string? NameRefusal(DockerVolume volume) => DockerNames.ExistingNameProblem(volume.Name, "volume");
 
 	private void OpenArchive(string mode, string? volume)
 	{
@@ -152,8 +155,11 @@ public sealed partial class DockerVolumesPage : DockerManagerPageBase
 	});
 
 	/// <summary>Unused, and named in a way this app passes to docker: a plugin driver may name its volumes otherwise.</summary>
-	private static bool CanRemove(DockerVolume volume) =>
-		!volume.InUse && DockerNames.ExistingNameProblem(volume.Name, "volume") is null;
+	private static bool CanRemove(DockerVolume volume) => RemoveRefusal(volume) is null;
+
+	/// <summary>Why a volume cannot be removed from here, or null when it can.</summary>
+	private static string? RemoveRefusal(DockerVolume volume) =>
+		volume.InUse ? "A container still uses it" : NameRefusal(volume);
 
 	private static int ByName(DockerVolume left, DockerVolume right) => StringComparer.OrdinalIgnoreCase.Compare(left.Name, right.Name);
 
@@ -190,6 +196,7 @@ public sealed partial class DockerVolumesPage : DockerManagerPageBase
 			Text = "Back up",
 			Icon = DockerIcons.Backup,
 			Disabled = IsWorking || !CanArchive(volume),
+			Hint = NameRefusal(volume),
 			DividerBefore = true,
 			OnClickSync = () => OpenArchive(DockerVolumeArchiveView.BackupMode, volume.Name),
 		},
@@ -198,6 +205,7 @@ public sealed partial class DockerVolumesPage : DockerManagerPageBase
 			Text = "Restore a backup into it",
 			Icon = DockerIcons.Restore,
 			Disabled = IsWorking || !CanArchive(volume),
+			Hint = NameRefusal(volume),
 			OnClickSync = () => OpenArchive(DockerVolumeArchiveView.RestoreMode, volume.Name),
 		},
 		new MokaContextMenuItem { Text = "Copy name", Icon = MokaIcons.Content.Copy, DividerBefore = true, CssClass = CopyClick.Class, OnClick = () => CopyTextAsync(Clipboard, volume.Name, "name") },
@@ -206,10 +214,11 @@ public sealed partial class DockerVolumesPage : DockerManagerPageBase
 			Text = "Copy the host path",
 			Icon = MokaIcons.Content.Copy,
 			Disabled = volume.Mountpoint.Length == 0,
+			Hint = volume.Mountpoint.Length == 0 ? "Docker reports no host path for it" : null,
 			CssClass = CopyClick.Class,
 			OnClick = () => CopyTextAsync(Clipboard, volume.Mountpoint, "host path"),
 		},
-		new MokaContextMenuItem { Text = "Remove", Icon = MokaIcons.Action.Delete, Disabled = IsBusy || !CanRemove(volume), DividerBefore = true, OnClick = () => RemoveAsync(volume) },
+		new MokaContextMenuItem { Text = "Remove", Icon = MokaIcons.Action.Delete, Disabled = IsBusy || !CanRemove(volume), Hint = RemoveRefusal(volume), DividerBefore = true, OnClick = () => RemoveAsync(volume) },
 	];
 
 	private Task OnRowClick(DockerVolume volume)

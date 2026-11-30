@@ -73,7 +73,7 @@
 						<MokaListItem Active="@(row.Key == _selectedKey)" Style="@IndentStyle(row.Depth)">
 							<ChildContent>
 								<span class="mt-tree-line" title="@RowTooltip(row)">
-									<span class="mt-tree-chevron"
+									<span class="@(row.Expandable ? "mt-tree-chevron moka-hit-target" : "mt-tree-chevron")"
 									  @onclick="() => Toggle(row)"
 									  @onclick:stopPropagation
 									  @ondblclick:stopPropagation

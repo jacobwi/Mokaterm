@@ -69,6 +69,8 @@
 				   OnRowMenu="@(args => ShowRowMenu(args.MouseEvent, MenuFor(args.Item)))"
 				   RowClass="@(volume => volume.InUse ? null : "mt-dk-row--down")"
 				   BulkActions="BulkBar"
+				   RowSelectable="CanRemove"
+				   UnselectableReason="RemoveRefusal"
 				   ItemName="ShownName"
 				   ItemsName="volumes"
 				   ShowColumnToggle
@@ -82,7 +84,7 @@
 				<span class="mt-dk-quick">
 					<IconButton Color="MokaColor.Error" Size="MokaSize.Xs" Icon="MokaIcons.Action.Delete"
 								Disabled="@(IsBusy || !CanRemove(volume))" OnClick="@(() => RemoveAsync(volume))"
-								Label="@(volume.InUse ? "A container still uses it" : $"Remove {volume.Name}")" AriaLabel="@($"Remove {volume.Name}")"
+								Label="@(RemoveRefusal(volume) ?? $"Remove {volume.Name}")" AriaLabel="@($"Remove {volume.Name}")"
 								Position="MokaTooltipPosition.BottomEnd" />
 				</span>
 				<IconButton Size="MokaSize.Xs" Icon="MokaIcons.Navigation.MoreHorizontal"
@@ -211,7 +213,7 @@
 			@if (SelectedVolume is { } volume)
 			{
 				@ArchiveActions(volume)
-				<Hint Text="@(volume.InUse ? "A container still uses it" : null)">
+				<Hint Text="@RemoveRefusal(volume)">
 					<MokaButton Variant="MokaVariant.Outlined" Color="MokaColor.Error" Size="MokaSize.Xs" StartIcon="MokaIcons.Action.Delete"
 								Disabled="@(IsBusy || !CanRemove(volume))" OnClick="@(() => RemoveAsync(volume))">
 						Remove

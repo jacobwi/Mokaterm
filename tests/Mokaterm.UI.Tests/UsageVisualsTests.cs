@@ -94,7 +94,8 @@ public sealed class UsageVisualsTests
 		Assert.Contains("moka-sparkline", named, StringComparison.Ordinal);
 		Assert.Contains("role=\"img\"", named, StringComparison.Ordinal);
 		Assert.Contains("aria-label=\"Recent CPU samples\"", named, StringComparison.Ordinal);
-		Assert.Contains("height:18px", named, StringComparison.Ordinal);
+		Assert.Contains("height: 18px", named, StringComparison.Ordinal);
+		Assert.Contains("moka-fill-width", named, StringComparison.Ordinal);
 		Assert.Contains("moka-sparkline-line", named, StringComparison.Ordinal);
 		Assert.DoesNotContain("aria-hidden", named, StringComparison.Ordinal);
 		Assert.Contains("aria-hidden=\"true\"", hidden, StringComparison.Ordinal);

@@ -64,8 +64,7 @@
 				  Icon="MokaIcons.Status.Warning"
 				  DialogSize="MokaDialogSize.Small"
 				  CloseOnBackdropClick="false"
-				  CloseOnEscape="@(!_resetting)"
-				  ShowCloseButton="@(!_resetting)"
+				  Busy="_resetting"
 				  OnClose="CloseReset">
 		<ChildContent>
 			<PromptBody @ref="_resetBody">

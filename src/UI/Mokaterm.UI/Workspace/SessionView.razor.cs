@@ -684,6 +684,7 @@ public sealed partial class SessionView : ComponentBase, IDisposable
 			Icon = MokatermIcons.Palette,
 			DividerBefore = true,
 			Disabled = Session.IsTransient,
+			Hint = Session.IsTransient ? "A quick connection has no saved login" : null,
 			OnClick = () => Connections.SetTerminalThemeAsync(Session.Connection, activeId),
 		});
 		items.Add(new MokaContextMenuItem

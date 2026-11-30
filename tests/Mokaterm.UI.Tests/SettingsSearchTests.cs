@@ -82,6 +82,24 @@ public sealed class SettingsSearchTests
 		Assert.Equal("Fetches the new version.", Assert.Single(results, result => result.Row is not null).Row!.Description);
 	}
 
+	// "ups" found Popups and "port" found Support: a word has to start a word, as in Moka's settings layout.
+	[Fact]
+	public void Find_AWordInsideAnotherWord_DoesNotMatch()
+	{
+		SettingsPageDescriptor page = Page("page", "Page");
+		IReadOnlyList<SettingsSearchResult> results = SettingsSearch.Find([page], "ups", _ =>
+		[
+			new SettingsSearchEntry(null, "Popups", null),
+			new SettingsSearchEntry(null, "Ups and downs", null),
+		]);
+
+		Assert.Equal(new string?[] { null, "Ups and downs" }, results.Select(result => result.Row?.Label));
+	}
+
+	[Fact]
+	public void Mark_AWordInsideAnotherWord_IsNotMarked() =>
+		Assert.Equal([("Popups ", false), ("ups", true)], SettingsSearch.Mark("Popups ups", "ups"));
+
 	[Theory]
 	[InlineData("Right-click", "right click")]
 	[InlineData("  .NET   runtime ", "net runtime")]

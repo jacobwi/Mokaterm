@@ -102,7 +102,7 @@ internal sealed class ConnectionActions
 
 		return
 		[
-			new() { Text = "Connect", Icon = MokatermIcons.Connect, Children = connectItems, Disabled = connectItems.Count == 0 },
+			new() { Text = "Connect", Icon = MokatermIcons.Connect, Children = connectItems, Disabled = connectItems.Count == 0, Hint = connectItems.Count == 0 ? "This host has no login yet" : null },
 			new() { Text = "New login", Icon = MokatermIcons.User, OnClickSync = () => NewLogin(host.Id) },
 			new() { Text = "Edit host", Icon = MokaIcons.Action.Edit, DividerBefore = true, OnClickSync = () => EditHost(host.Id) },
 			new() { Text = "Duplicate host", Icon = MokaIcons.Content.Copy, OnClick = () => DuplicateHostAsync(host) },
@@ -155,6 +155,7 @@ internal sealed class ConnectionActions
 				Text = runnable.Count == 1 ? "Run command on 1 login..." : string.Create(CultureInfo.CurrentCulture, $"Run command on {runnable.Count} logins..."),
 				Icon = MokatermIcons.Command,
 				Disabled = runnable.Count == 0,
+				Hint = runnable.Count == 0 ? "None of these logins can run a command" : null,
 				OnClickSync = () => RunCommand(runnable),
 			},
 			new() { Text = "Clear selection", Icon = MokaIcons.Navigation.Close, DividerBefore = true, OnClickSync = clearSelection },

@@ -53,6 +53,14 @@ public sealed partial class HeadedDialog : ComponentBase
 	[Parameter]
 	public bool PreventScroll { get; set; } = true;
 
+	/// <summary>While true the dialog cannot close itself and ignores a submit, as Moka's <c>Busy</c>.</summary>
+	[Parameter]
+	public bool Busy { get; set; }
+
+	/// <summary>Makes the body and the footer one form, raised by a submit button in <see cref="Actions"/> or Enter in a field.</summary>
+	[Parameter]
+	public EventCallback OnSubmit { get; set; }
+
 	/// <summary>
 	/// The content fills the body edge to edge and scrolls its own parts, for views with a fixed height such as a wide
 	/// session tool. Otherwise it gets the dialog's padding and scrolls as a whole.

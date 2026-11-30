@@ -1,6 +1,5 @@
-@* The frame every shell editor opens in. Busy is the whole "cannot be closed while saving" rule: Escape, the close
-   button and the backdrop all go, which is what Moka.Red 0.1.13 made possible, and the editor's own Close still
-   refuses. *@
+@* The frame every shell editor opens in. Busy is the whole "cannot be closed while saving" rule: Moka's Busy stops
+   Escape and disables the close button, and the editor's own Close still refuses. *@
 
 <HeadedDialog Open="Open"
 			  Title="@Title"
@@ -8,8 +7,7 @@
 			  Icon="Icon"
 			  DialogSize="DialogSize"
 			  CloseOnBackdropClick="false"
-			  CloseOnEscape="@(!Busy)"
-			  ShowCloseButton="@(!Busy)"
+			  Busy="Busy"
 			  OnClose="OnClose">
 	<ChildContent>
 		@ChildContent

@@ -275,6 +275,7 @@ public sealed partial class DockerComposeProjectView : DockerManagerPageBase
 			Text = "Browse files",
 			Icon = MokatermIcons.FolderOpen,
 			Disabled = RunningContainer(service) is null,
+			Hint = RunningContainer(service) is null ? "No container of this service is running" : null,
 			OnClick = () => RunningContainer(service) is { } browsed ? BrowseFilesAsync(browsed.Name) : Task.CompletedTask,
 		});
 		return items;
@@ -297,7 +298,7 @@ public sealed partial class DockerComposeProjectView : DockerManagerPageBase
 			Disabled = IsBusy || !container.IsRunning || !CanOpenShellTab,
 			OnClick = () => ShellAsync(container.Name),
 		},
-		new MokaContextMenuItem { Text = "Browse files", Icon = MokatermIcons.FolderOpen, Disabled = !container.IsRunning, OnClick = () => BrowseFilesAsync(container.Name) },
+		new MokaContextMenuItem { Text = "Browse files", Icon = MokatermIcons.FolderOpen, Disabled = !container.IsRunning, Hint = container.IsRunning ? null : "The container is not running", OnClick = () => BrowseFilesAsync(container.Name) },
 		new MokaContextMenuItem { Text = "Copy name", Icon = MokaIcons.Content.Copy, DividerBefore = true, CssClass = CopyClick.Class, OnClick = () => CopyTextAsync(Clipboard, container.Name, "name") },
 	];
 

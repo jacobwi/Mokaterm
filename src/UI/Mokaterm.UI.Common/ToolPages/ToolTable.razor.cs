@@ -161,6 +161,17 @@ public partial class ToolTable<TItem>
 	public string? ItemsName { get; set; }
 
 	/// <summary>
+	/// Whether a row can be picked for <see cref="BulkActions"/>, for rows no bulk action applies to. Null lets every row
+	/// be picked. A row turned down keeps a dimmed box that says <see cref="UnselectableReason"/>.
+	/// </summary>
+	[Parameter]
+	public Func<TItem, bool>? RowSelectable { get; set; }
+
+	/// <summary>Why a row <see cref="RowSelectable"/> turns down cannot be picked, shown on its box.</summary>
+	[Parameter]
+	public Func<TItem, string?>? UnselectableReason { get; set; }
+
+	/// <summary>
 	/// A button at the end of the header row that lists the columns with a box each, to hide and show them. It sits over
 	/// the heading of the <see cref="RowActions"/> column, so use it with row actions, and mark the columns that must
 	/// stay (a name, a state dot) <c>Fixed</c>, which also keeps a column without a title out of the list. It steps aside
