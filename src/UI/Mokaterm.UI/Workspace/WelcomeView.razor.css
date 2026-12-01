@@ -189,7 +189,7 @@
 .mt-welcome-login-meta > span:not(:first-child, .mt-welcome-login-port)::before {
 	content: "·";
 	margin-inline-end: var(--moka-spacing-sm);
-	color: var(--moka-color-on-surface-quaternary);
+	color: var(--moka-color-on-surface-tertiary);
 }
 
 .mt-welcome-login-host {

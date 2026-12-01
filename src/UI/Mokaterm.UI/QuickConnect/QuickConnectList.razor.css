@@ -123,7 +123,7 @@
 	flex-shrink: 0;
 	width: 20px;
 	height: 20px;
-	color: var(--moka-color-on-surface-quaternary);
+	color: var(--moka-color-on-surface-tertiary);
 }
 
 .mt-qc-remove {

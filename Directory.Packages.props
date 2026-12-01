@@ -29,7 +29,7 @@
 
 	<!-- UI -->
 	<ItemGroup>
-		<PackageVersion Include="Moka.Red" Version="0.13.5" />
+		<PackageVersion Include="Moka.Red" Version="0.14.0" />
 	</ItemGroup>
 
 	<!-- Protocols -->

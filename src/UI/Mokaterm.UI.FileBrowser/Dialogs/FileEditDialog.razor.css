@@ -52,13 +52,17 @@
 	height: calc(100vh - 230px);
 	min-height: 240px;
 	overflow: hidden;
-	border: 1px solid var(--moka-color-outline);
+	border: 1px solid var(--moka-color-outline-strong);
 	border-radius: var(--moka-radius-sm);
 	background: var(--moka-color-surface-2);
 	color: var(--moka-color-on-surface);
 	font-family: var(--moka-font-family-mono);
 	font-size: var(--moka-font-size-sm);
 	line-height: var(--moka-line-height-base);
+}
+
+.mt-edit-frame:hover:not(:focus-within) {
+	border-color: var(--moka-color-outline-hover);
 }
 
 /* The ring is on the frame, not the box inside it, so the gutter is inside what the focus marks. */
