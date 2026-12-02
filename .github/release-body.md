@@ -1,3 +1,18 @@
+## What's new in 0.4.4
+
+**Easier to see**
+
+- The edges of fields, buttons and key caps, an unchecked box and a switch that is off stand out from the background
+  enough to see at a glance. The file editor's box has the same edge and lights up under the pointer.
+- The clock on a recent quick connect row and the dots between a host's details on the start screen are lighter.
+- With the Flat look for menus and popups, focus and error rings show again where they had gone missing.
+- Keyboard focus shows on more controls in Windows' high contrast mode.
+
+**Fixes**
+
+- A side panel resized with the arrow keys on its edge keeps its new size, and quick presses no longer lose steps.
+- In the transfer queue, a file name written right to left, such as an Arabic one, sits beside its status dot.
+
 ## What's new in 0.4.3
 
 **Menus and lists say why**
